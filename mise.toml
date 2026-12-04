@@ -18,7 +18,7 @@ go build -ldflags "-X github.com/dusansimic/bigbang-cli/internal/buildinfo.Versi
 [tasks.lint]
 description = "Lint and check module tidiness"
 # Later phases add: "go generate ./... && git diff --exit-code" and "claude plugin validate . --strict".
-run = ["golangci-lint run", "go mod tidy -diff"]
+run = ["golangci-lint run --build-tags integration,e2e,live", "go mod tidy -diff"]
 
 [tasks.fmt]
 description = "Format code"

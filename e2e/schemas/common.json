@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Shared definitions",
+  "$defs": {
+    "price": {
+      "type": "object",
+      "description": "Money in para (RSD x 100) and the formatted text.",
+      "properties": {
+        "amount": { "type": "integer", "minimum": 0 },
+        "formatted": { "type": "string", "pattern": " RSD$" }
+      },
+      "required": ["amount", "formatted"],
+      "additionalProperties": false
+    },
+    "nullablePrice": {
+      "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/price" }]
+    },
+    "stringArray": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "card": {
+      "type": "object",
+      "properties": {
+        "sku": { "type": "string", "minLength": 1 },
+        "name": { "type": "string", "minLength": 1 },
+        "url": { "type": "string", "format": "uri" },
+        "category": { "type": "string" },
+        "price": { "$ref": "#/$defs/nullablePrice" },
+        "vip_price": { "$ref": "#/$defs/price" },
+        "old_price": { "$ref": "#/$defs/price" },
+        "badges": { "$ref": "#/$defs/stringArray" },
+        "summary": { "type": "string" },
+        "image": { "type": "string" }
+      },
+      "required": ["sku", "name", "url", "category", "price"],
+      "additionalProperties": false
+    },
+    "category": {
+      "type": "object",
+      "properties": {
+        "slug": { "type": "string", "minLength": 1 },
+        "name": { "type": "string", "minLength": 1 },
+        "url": { "type": "string", "format": "uri" },
+        "parent": { "type": "string" },
+        "id": { "type": "integer" },
+        "children": { "type": "array", "items": { "$ref": "#/$defs/category" } }
+      },
+      "required": ["slug", "name", "url"],
+      "additionalProperties": false
+    }
+  }
+}

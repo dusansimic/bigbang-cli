@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Output of facets",
+  "type": "object",
+  "properties": {
+    "category": { "$ref": "common.json#/$defs/category" },
+    "price_min": { "type": "integer", "minimum": 0 },
+    "price_max": { "type": "integer", "minimum": 0 },
+    "facets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "param": { "type": "string", "minLength": 1 },
+          "label": { "type": "string", "minLength": 1 },
+          "options": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "value": { "type": "string", "minLength": 1 },
+                "label": { "type": "string", "minLength": 1 }
+              },
+              "required": ["value", "label"],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": ["param", "label", "options"],
+        "additionalProperties": false
+      }
+    },
+    "fetched_at": { "type": "string", "format": "date-time" }
+  },
+  "required": ["category", "price_min", "price_max", "facets", "fetched_at"],
+  "additionalProperties": false
+}

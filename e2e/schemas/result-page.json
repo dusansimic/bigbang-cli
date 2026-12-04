@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Output of search and browse",
+  "type": "object",
+  "properties": {
+    "source": { "enum": ["search", "browse"] },
+    "query": {},
+    "total": { "type": "integer", "minimum": 0 },
+    "page": { "type": "integer", "minimum": 1 },
+    "pages": { "type": "integer", "minimum": 0 },
+    "has_more": { "type": "boolean" },
+    "items": { "type": "array", "items": { "$ref": "common.json#/$defs/card" } },
+    "hints": { "$ref": "common.json#/$defs/stringArray" }
+  },
+  "required": ["source", "query", "page", "pages", "has_more", "items"],
+  "additionalProperties": false
+}

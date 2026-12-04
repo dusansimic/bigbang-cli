@@ -2,7 +2,7 @@ version: "2"
 
 run:
   timeout: 5m
-  build-tags: [] # Linting with extra tags (integration, e2e, live) is done per CI job.
+  build-tags: [] # The lint task adds: integration, e2e, live.
 
 linters:
   default: none

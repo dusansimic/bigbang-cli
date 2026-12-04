@@ -2,11 +2,14 @@
 package cli
 
 import (
+	"context"
 	"encoding/json"
 	"fmt"
 	"io"
 	"os"
+	"os/signal"
 	"strconv"
+	"syscall"
 
 	"github.com/spf13/cobra"
 
@@ -59,7 +62,17 @@ func newRootCommand(opts *GlobalOptions) *cobra.Command {
 	flags.StringVar(&opts.UserAgent, "user-agent", "", "User-Agent header sent to the site")
 	flags.StringVar(&opts.BaseURL, "base-url", envString("BIGBANG_BASE_URL", DefaultBaseURL), "site origin (env BIGBANG_BASE_URL)")
 
-	root.AddCommand(newVersionCommand())
+	root.AddCommand(
+		newVersionCommand(),
+		newSearchCommand(opts),
+		newCategoriesCommand(opts),
+		newFacetsCommand(opts),
+		newBrowseCommand(opts),
+		newProductCommand(opts),
+		newCompareCommand(opts),
+		newCacheCommand(opts),
+		newMCPCommand(opts),
+	)
 
 	return root
 }
@@ -77,6 +90,7 @@ func newVersionCommand() *cobra.Command {
 
 func writeJSON(w io.Writer, v any) error {
 	enc := json.NewEncoder(w)
+	enc.SetEscapeHTML(false)
 	enc.SetIndent("", "  ")
 	if err := enc.Encode(v); err != nil {
 		return fmt.Errorf("encode json: %w", err)
@@ -85,11 +99,25 @@ func writeJSON(w io.Writer, v any) error {
 }
 
 // Execute runs the root command and exits with a non-zero code on error.
+// SIGINT and SIGTERM cancel the context of the running command.
 func Execute() {
-	if err := NewRootCommand().Execute(); err != nil {
-		fmt.Fprintln(os.Stderr, err)
-		os.Exit(1)
+	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
+	code := Run(ctx, os.Args[1:], os.Stdout, os.Stderr)
+	stop()
+	os.Exit(code)
+}
+
+// Run executes bigbang with args and returns the exit code. Errors are written
+// to stderr as JSON: {"error": {"code", "message", "candidates"}}.
+func Run(ctx context.Context, args []string, stdout, stderr io.Writer) int {
+	cmd := NewRootCommand()
+	cmd.SetArgs(args)
+	cmd.SetOut(stdout)
+	cmd.SetErr(stderr)
+	if err := cmd.ExecuteContext(ctx); err != nil {
+		return writeError(stderr, err)
 	}
+	return 0
 }
 
 func envString(key, fallback string) string {

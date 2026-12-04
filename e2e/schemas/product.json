@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Output of product",
+  "type": "object",
+  "properties": {
+    "sku": { "type": "string", "minLength": 1 },
+    "name": { "type": "string", "minLength": 1 },
+    "brand": { "type": "string" },
+    "url": { "type": "string", "format": "uri" },
+    "category": { "type": "string" },
+    "price": { "$ref": "common.json#/$defs/nullablePrice" },
+    "vip_price": { "$ref": "common.json#/$defs/price" },
+    "old_price": { "$ref": "common.json#/$defs/price" },
+    "availability": { "type": "string" },
+    "condition": { "type": "string" },
+    "quantity": { "type": "string" },
+    "delivery_time": { "type": "string" },
+    "return_policy": { "type": "string" },
+    "delivery_cost": { "type": "string" },
+    "warranty": { "type": "string" },
+    "specs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "section": { "type": "string" },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "key": { "type": "string" },
+                "value": { "type": "string" }
+              },
+              "required": ["key", "value"],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": ["section", "items"],
+        "additionalProperties": false
+      }
+    },
+    "description": { "type": "string" },
+    "images": { "$ref": "common.json#/$defs/stringArray" },
+    "hints": { "$ref": "common.json#/$defs/stringArray" }
+  },
+  "required": ["sku", "name", "url", "category", "price"],
+  "additionalProperties": false
+}
