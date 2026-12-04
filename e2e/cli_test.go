@@ -8,6 +8,8 @@ import (
 	"slices"
 	"strings"
 	"testing"
+
+	"go.yaml.in/yaml/v3"
 )
 
 type card struct {
@@ -477,5 +479,48 @@ func TestCacheCommands(t *testing.T) {
 	}
 	if _, err := os.Stat(filepath.Join(dir, "categories.json")); !os.IsNotExist(err) {
 		t.Errorf("tree cache file still there: %v", err)
+	}
+}
+
+func TestSkillInstall(t *testing.T) {
+	dir := filepath.Join(t.TempDir(), "skill")
+	r := bb(t, "skill", "install", "--dir", dir)
+	if r.code != 0 {
+		t.Fatalf("code %d: %s", r.code, r.stderr)
+	}
+	var out struct {
+		Path string `json:"path"`
+	}
+	decode(t, r.stdout, &out)
+	if out.Path != filepath.Join(dir, "SKILL.md") {
+		t.Fatalf("path = %q", out.Path)
+	}
+	data, err := os.ReadFile(out.Path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	front, body, ok := strings.Cut(strings.TrimPrefix(string(data), "---\n"), "\n---\n")
+	if !ok {
+		t.Fatalf("no frontmatter:\n%.300s", data)
+	}
+	var fm struct {
+		Name         string `yaml:"name"`
+		Description  string `yaml:"description"`
+		ArgumentHint string `yaml:"argument-hint"`
+		AllowedTools string `yaml:"allowed-tools"`
+	}
+	if err := yaml.Unmarshal([]byte(front), &fm); err != nil {
+		t.Fatalf("frontmatter is not YAML: %v\n%s", err, front)
+	}
+	if fm.Name != "bigbang" || fm.AllowedTools != "Bash(bigbang *)" || fm.ArgumentHint == "" || !strings.Contains(fm.Description, "bigbang.rs") {
+		t.Errorf("frontmatter = %+v", fm)
+	}
+	if !strings.Contains(body, "$ARGUMENTS") {
+		t.Error("body lost $ARGUMENTS")
+	}
+
+	wantError(t, bb(t, "skill", "install", "--dir", dir), "invalid_input", 1)
+	if r := bb(t, "skill", "install", "--dir", dir, "--force"); r.code != 0 {
+		t.Errorf("--force: code %d: %s", r.code, r.stderr)
 	}
 }

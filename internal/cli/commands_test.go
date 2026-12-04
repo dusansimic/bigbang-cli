@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"context"
 	"encoding/json"
+	"os"
 	"path/filepath"
 	"strings"
 	"testing"
@@ -369,5 +370,51 @@ func TestWriteWrapped(t *testing.T) {
 func TestPriceTextNil(t *testing.T) {
 	if priceText(nil) != "-" {
 		t.Error("nil price")
+	}
+}
+
+func TestSkillInstall(t *testing.T) {
+	dir := filepath.Join(t.TempDir(), "skills", "bigbang")
+	var out, errb bytes.Buffer
+	if code := Run(context.Background(), []string{"skill", "install", "--dir", dir}, &out, &errb); code != 0 {
+		t.Fatalf("code %d: %s", code, errb.String())
+	}
+	got := decode[map[string]string](t, out.String())
+	if got["path"] != filepath.Join(dir, "SKILL.md") {
+		t.Errorf("path = %q", got["path"])
+	}
+	data, err := os.ReadFile(got["path"])
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !strings.Contains(string(data), "name: bigbang\n") || strings.Contains(string(data), "mcp__") {
+		t.Errorf("frontmatter not rewritten:\n%.400s", data)
+	}
+
+	// Second install: refused without --force.
+	out.Reset()
+	errb.Reset()
+	if code := Run(context.Background(), []string{"skill", "install", "--dir", dir}, &out, &errb); code != 1 {
+		t.Fatalf("code = %d, want 1", code)
+	}
+	if !strings.Contains(errb.String(), `"invalid_input"`) {
+		t.Errorf("stderr = %s", errb.String())
+	}
+	out.Reset()
+	errb.Reset()
+	if code := Run(context.Background(), []string{"skill", "install", "--dir", dir, "--force"}, &out, &errb); code != 0 {
+		t.Fatalf("force: code %d: %s", code, errb.String())
+	}
+}
+
+func TestSkillInstallDefaultDir(t *testing.T) {
+	home := t.TempDir()
+	t.Setenv("HOME", home)
+	var out, errb bytes.Buffer
+	if code := Run(context.Background(), []string{"skill", "install"}, &out, &errb); code != 0 {
+		t.Fatalf("code %d: %s", code, errb.String())
+	}
+	if _, err := os.Stat(filepath.Join(home, ".claude", "skills", "bigbang", "SKILL.md")); err != nil {
+		t.Error(err)
 	}
 }

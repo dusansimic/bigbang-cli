@@ -1,0 +1,18 @@
+{
+  "name": "bigbang",
+  "version": "0.1.0",
+  "description": "Search the bigbang.rs tech shop: products, prices, specs, stock",
+  "author": {
+    "name": "Dušan Simić"
+  },
+  "repository": "https://github.com/dusansimic/bigbang-cli",
+  "license": "BSD-2-Clause",
+  "mcpServers": {
+    "bigbang": {
+      "command": "bigbang",
+      "args": [
+        "mcp"
+      ]
+    }
+  }
+}

@@ -2,3 +2,4 @@ bin/
 .cache/
 coverage.out
 dist/
+agent-e2e/

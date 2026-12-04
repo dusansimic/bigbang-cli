@@ -1,0 +1,60 @@
+# yaml-language-server: $schema=https://goreleaser.com/static/schema.json
+version: 2
+
+project_name: bigbang
+
+before:
+  hooks:
+    # The plugin version must equal the tag. Skipped on snapshot builds.
+    - bash scripts/check-plugin-version.sh {{ .Version }} {{ .IsSnapshot }}
+
+builds:
+  - id: bigbang
+    main: ./cmd/bigbang
+    binary: bigbang
+    env:
+      - CGO_ENABLED=0
+    goos: [linux, darwin]
+    goarch: [amd64, arm64]
+    flags: [-trimpath]
+    ldflags:
+      - -s -w
+      - -X github.com/dusansimic/bigbang-cli/internal/buildinfo.Version={{ .Version }}
+      - -X github.com/dusansimic/bigbang-cli/internal/buildinfo.Commit={{ .ShortCommit }}
+      - -X github.com/dusansimic/bigbang-cli/internal/buildinfo.Date={{ .Date }}
+
+archives:
+  - id: bigbang
+    formats: [tar.gz]
+    name_template: "bigbang_{{ .Version }}_{{ .Os }}_{{ .Arch }}"
+    files:
+      - README.md
+      - LICENSE
+
+checksum:
+  name_template: checksums.txt
+
+changelog:
+  sort: asc
+  use: git
+  filters:
+    exclude:
+      - '^docs?(\(.+\))?:'
+      - '^test(\(.+\))?:'
+      - '^ci(\(.+\))?:'
+      - '^chore(\(.+\))?:'
+      - "Merge pull request"
+  groups:
+    - title: Features
+      regexp: '^.*?feat(\(.+\))??!?:.+$'
+      order: 0
+    - title: Bug fixes
+      regexp: '^.*?fix(\(.+\))??!?:.+$'
+      order: 1
+    - title: Others
+      order: 999
+
+release:
+  github:
+    owner: dusansimic
+    name: bigbang-cli

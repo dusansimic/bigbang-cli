@@ -1,0 +1,17 @@
+{
+  "name": "bigbang-cli",
+  "description": "Claude Code plugin for searching the bigbang.rs tech shop",
+  "owner": {
+    "name": "Dušan Simić"
+  },
+  "plugins": [
+    {
+      "name": "bigbang",
+      "source": "./",
+      "description": "bigbang.rs search skill + MCP server",
+      "author": {
+        "name": "Dušan Simić"
+      }
+    }
+  ]
+}
