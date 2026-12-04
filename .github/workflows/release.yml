@@ -31,3 +31,16 @@ jobs:
       - run: mise exec -- goreleaser release --clean
         env:
           GITHUB_TOKEN: ${{ github.token }}
+      # 15 archives + checksums.txt = 16 assets at least.
+      - name: Verify release assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          count=$(gh release view "$GITHUB_REF_NAME" --json assets --jq '.assets | length')
+          gh release view "$GITHUB_REF_NAME" --json assets --jq '.assets[].name'
+          echo "Asset count: $count"
+          if [ "$count" -lt 16 ]; then
+            echo "::error::Expected at least 16 release assets, found $count."
+            exit 1
+          fi

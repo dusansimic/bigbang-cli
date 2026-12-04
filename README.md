@@ -12,19 +12,26 @@ Output is JSON by default (for agents). Use `--format text` for a table for peop
 
 The `bigbang` binary must be on your `PATH`.
 
-- Release binary: download the archive for your system (linux or darwin, amd64 or
-  arm64) from the [releases](https://github.com/dusansimic/bigbang-cli/releases) page,
+- Release binary: download the archive for your system from the
+  [releases](https://github.com/dusansimic/bigbang-cli/releases) page,
   check it with `checksums.txt`, and put `bigbang` in a directory on your `PATH`.
-- From source (Go 1.26). The repository is private, so Go must not use the public proxy:
+  Platforms:
+  - linux: amd64, arm64, 386, armv6, armv7, riscv64, ppc64le, s390x
+  - darwin: amd64, arm64
+  - windows: amd64, arm64, 386 (zip archive)
+  - freebsd: amd64, arm64
+
+  The binaries are static. They need no libc or other system library.
+  Linux and macOS archives are `tar.gz`. Windows archives are `zip`.
+- From source (Go 1.26):
 
   ```sh
-  export GOPRIVATE='github.com/dusansimic/*'
   go install github.com/dusansimic/bigbang-cli/cmd/bigbang@latest
   ```
 
 ## Use with Claude Code
 
-Plugin (skill + MCP server). You need git access to the repository:
+Plugin (skill + MCP server):
 
 ```text
 /plugin marketplace add dusansimic/bigbang-cli
@@ -78,6 +85,8 @@ Tools are managed with [mise](https://mise.jdx.dev). Run `mise install`, then:
 | `mise run test` | Unit + integration + e2e |
 | `mise run fixtures` | Download fresh HTML fixtures into `testdata/fixtures` |
 | `mise run fakesite` | Run the fixture replay server |
+| `mise run release:snapshot` | Build all 15 release binaries and archives into `dist/` (no publish) |
+| `mise run release:check` | Snapshot build, `goreleaser check`, and static link check of every binary |
 
 If you change `skills/search/SKILL.md`, run `go generate ./...`. It updates the embedded
 copy in `internal/skillfiles`.
@@ -95,12 +104,15 @@ After a site change, run `mise run fixtures`, then the tests, and review the dif
 
 ## CI
 
-- `ci.yml` (pull request, main): lint, unit (ubuntu + macos), integration, e2e.
+- `ci.yml` (pull request, main): lint, unit (ubuntu + macos), integration, e2e, and
+  `release-check`. The `release-check` job builds all 15 binaries and checks that they are static.
 - `live.yml`: nightly check against the real site. A failure opens or updates the issue
   "Live site check failing". Also runs on pull requests with the label `live-test`.
-- `agent-e2e.yml`: manual. Claude Code runs three prompts with the plugin.
+- `agent-e2e.yml`: manual, and part of the release. Claude Code runs three prompts with the
+  plugin. If `ANTHROPIC_API_KEY` is not set, it prints a warning and skips (it does not fail).
 - `release.yml`: on tag `v*`. Runs ci and agent e2e, then goreleaser publishes the binaries.
-  The version in `.claude-plugin/plugin.json` must equal the tag.
+  The version in `.claude-plugin/plugin.json` must equal the tag. A last step checks that the
+  release has at least 16 assets (15 archives and `checksums.txt`).
 
 ## License
 
