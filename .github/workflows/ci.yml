@@ -16,6 +16,7 @@ concurrency:
 # CI speed: mise.toml also lists node, Claude Code, goreleaser and golangci-lint.
 # MISE_DISABLE_TOOLS makes mise ignore the ones a job does not need, so they are
 # not installed. The lint job needs node and Claude Code for plugin validation.
+# The release-check job needs goreleaser. It builds all release binaries.
 jobs:
   lint:
     runs-on: ubuntu-latest
@@ -67,3 +68,16 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: jdx/mise-action@7e2b3c3d1450331892809a84e22e30e3f52c1e92 # v5.5.0
       - run: mise run test:e2e
+
+  release-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      MISE_DISABLE_TOOLS: node,npm:@anthropic-ai/claude-code,golangci-lint
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - uses: jdx/mise-action@7e2b3c3d1450331892809a84e22e30e3f52c1e92 # v5.5.0
+      # Builds a snapshot for all platforms, then checks that each binary is static.
+      - run: mise run release:check

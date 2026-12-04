@@ -24,6 +24,18 @@ run = [
   "go generate ./... && git diff --exit-code -- internal/skillfiles",
 ]
 
+[tasks."release:snapshot"]
+description = "Build all release binaries and archives into dist/ (no publish)"
+run = "goreleaser release --snapshot --clean --skip=publish"
+
+[tasks."release:check"]
+description = "Check goreleaser config, build a snapshot and check that all binaries are static"
+depends = ["release:snapshot"]
+run = [
+  "goreleaser check",
+  "bash scripts/check-static.sh dist",
+]
+
 [tasks.fmt]
 description = "Format code"
 run = "golangci-lint fmt"

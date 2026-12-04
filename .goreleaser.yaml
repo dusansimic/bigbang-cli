@@ -14,9 +14,47 @@ builds:
     binary: bigbang
     env:
       - CGO_ENABLED=0
-    goos: [linux, darwin]
-    goarch: [amd64, arm64]
+    goos: [linux, darwin, windows, freebsd]
+    goarch: [amd64, arm64, "386", arm, riscv64, ppc64le, s390x]
+    goarm: ["6", "7"]
+    # Final set: 15 binaries. Every binary is static (CGO off, pure Go).
+    ignore:
+      # 32-bit ARM exists only for linux.
+      - goos: darwin
+        goarch: arm
+      - goos: windows
+        goarch: arm
+      - goos: freebsd
+        goarch: arm
+      # 386 exists for linux and windows only.
+      - goos: darwin
+        goarch: "386"
+      - goos: freebsd
+        goarch: "386"
+      # These architectures exist only for linux.
+      - goos: darwin
+        goarch: riscv64
+      - goos: windows
+        goarch: riscv64
+      - goos: freebsd
+        goarch: riscv64
+      - goos: darwin
+        goarch: ppc64le
+      - goos: windows
+        goarch: ppc64le
+      - goos: freebsd
+        goarch: ppc64le
+      - goos: darwin
+        goarch: s390x
+      - goos: windows
+        goarch: s390x
+      - goos: freebsd
+        goarch: s390x
     flags: [-trimpath]
+    # Pure Go network and user lookups. No libc needed.
+    tags: [netgo, osusergo]
+    # Same commit gives the same file time. Helps reproducible builds.
+    mod_timestamp: "{{ .CommitTimestamp }}"
     ldflags:
       - -s -w
       - -X github.com/dusansimic/bigbang-cli/internal/buildinfo.Version={{ .Version }}
@@ -26,7 +64,11 @@ builds:
 archives:
   - id: bigbang
     formats: [tar.gz]
-    name_template: "bigbang_{{ .Version }}_{{ .Os }}_{{ .Arch }}"
+    # Windows users get zip archives.
+    format_overrides:
+      - goos: windows
+        formats: [zip]
+    name_template: "bigbang_{{ .Version }}_{{ .Os }}_{{ .Arch }}{{ with .Arm }}v{{ . }}{{ end }}"
     files:
       - README.md
       - LICENSE
@@ -55,6 +97,7 @@ changelog:
       order: 999
 
 release:
+  prerelease: auto
   github:
     owner: dusansimic
     name: bigbang-cli
