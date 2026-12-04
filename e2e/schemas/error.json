@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Error JSON of the CLI (stderr) and of MCP tool errors",
+  "type": "object",
+  "properties": {
+    "error": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "enum": ["invalid_input", "not_found", "ambiguous", "group_category", "blocked", "site_error", "canceled"]
+        },
+        "message": { "type": "string", "minLength": 1 },
+        "candidates": { "type": "array", "minItems": 1 }
+      },
+      "required": ["code", "message"],
+      "additionalProperties": false
+    }
+  },
+  "required": ["error"],
+  "additionalProperties": false
+}

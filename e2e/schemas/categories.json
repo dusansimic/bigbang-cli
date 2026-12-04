@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Output of categories",
+  "type": "object",
+  "properties": {
+    "count": { "type": "integer", "minimum": 0 },
+    "categories": { "type": "array", "items": { "$ref": "common.json#/$defs/category" } },
+    "hints": { "$ref": "common.json#/$defs/stringArray" }
+  },
+  "required": ["count", "categories"],
+  "additionalProperties": false
+}

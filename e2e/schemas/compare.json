@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Output of compare",
+  "type": "object",
+  "properties": {
+    "products": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 6,
+      "items": {
+        "type": "object",
+        "properties": {
+          "sku": { "type": "string", "minLength": 1 },
+          "name": { "type": "string", "minLength": 1 },
+          "url": { "type": "string", "format": "uri" },
+          "price": { "$ref": "common.json#/$defs/nullablePrice" },
+          "vip_price": { "$ref": "common.json#/$defs/price" }
+        },
+        "required": ["sku", "name", "url", "price"],
+        "additionalProperties": false
+      }
+    },
+    "rows": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "section": { "type": "string" },
+          "key": { "type": "string" },
+          "values": { "type": "array", "items": { "type": "string" } },
+          "differs": { "type": "boolean" }
+        },
+        "required": ["section", "key", "values", "differs"],
+        "additionalProperties": false
+      }
+    },
+    "hints": { "$ref": "common.json#/$defs/stringArray" }
+  },
+  "required": ["products", "rows"],
+  "additionalProperties": false
+}

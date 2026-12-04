@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Output of version",
+  "type": "object",
+  "properties": {
+    "version": { "type": "string", "minLength": 1 },
+    "commit": { "type": "string", "minLength": 1 },
+    "date": { "type": "string", "minLength": 1 },
+    "go": { "type": "string", "pattern": "^go" }
+  },
+  "required": ["version", "commit", "date", "go"],
+  "additionalProperties": false
+}
