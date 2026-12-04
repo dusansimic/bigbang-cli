@@ -4,6 +4,7 @@ on:
   pull_request:
   push:
     branches: [main]
+  workflow_call:
 
 permissions:
   contents: read
@@ -12,20 +13,20 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
-# CI speed: mise.toml also lists node, Claude Code and goreleaser. Those are only
-# needed for plugin validation, agent tests and releases. MISE_DISABLE_TOOLS makes
-# mise ignore them in jobs that do not need them, so they are not installed here.
+# CI speed: mise.toml also lists node, Claude Code, goreleaser and golangci-lint.
+# MISE_DISABLE_TOOLS makes mise ignore the ones a job does not need, so they are
+# not installed. The lint job needs node and Claude Code for plugin validation.
 jobs:
   lint:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
-      MISE_DISABLE_TOOLS: node,npm:@anthropic-ai/claude-code,goreleaser
+      MISE_DISABLE_TOOLS: goreleaser
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: jdx/mise-action@7e2b3c3d1450331892809a84e22e30e3f52c1e92 # v5.5.0
-      # Later phases add: go generate diff check, and plugin validate
-      # (plugin validate needs node + Claude Code: remove those from MISE_DISABLE_TOOLS).
+      # mise run lint runs golangci-lint, the go mod tidy check, the go generate
+      # diff check (internal/skillfiles) and `claude plugin validate . --strict`.
       - run: mise run lint
 
   unit:

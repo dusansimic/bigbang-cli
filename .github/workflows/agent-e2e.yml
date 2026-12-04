@@ -1,0 +1,54 @@
+name: agent-e2e
+
+# Claude Code headless uses the plugin (skill + MCP) against the real site.
+# Costs money: about 3 prompts, at most 0.50 USD each.
+on:
+  workflow_dispatch:
+  workflow_call:
+    secrets:
+      ANTHROPIC_API_KEY:
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  agent:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      MISE_DISABLE_TOOLS: goreleaser,golangci-lint
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+    steps:
+      - name: Check the secret
+        id: key
+        run: |
+          if [ -n "$ANTHROPIC_API_KEY" ]; then
+            echo "present=true" >> "$GITHUB_OUTPUT"
+          elif [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ]; then
+            echo "::warning::Secret ANTHROPIC_API_KEY is not set. Agent e2e is skipped."
+            echo "present=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "::error::Secret ANTHROPIC_API_KEY is not set."
+            exit 1
+          fi
+      - if: steps.key.outputs.present == 'true'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - if: steps.key.outputs.present == 'true'
+        uses: jdx/mise-action@7e2b3c3d1450331892809a84e22e30e3f52c1e92 # v5.5.0
+      - if: steps.key.outputs.present == 'true'
+        run: mise run build
+      - if: steps.key.outputs.present == 'true'
+        run: echo "$GITHUB_WORKSPACE/bin" >> "$GITHUB_PATH"
+      - if: steps.key.outputs.present == 'true'
+        run: mise run test:agent
+      - if: always() && steps.key.outputs.present == 'true'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: agent-e2e
+          path: agent-e2e/*.jsonl
+          if-no-files-found: warn

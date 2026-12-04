@@ -1,0 +1,58 @@
+name: live
+
+# Contract and e2e tests against the real bigbang.rs. Slow, uses the network.
+on:
+  schedule:
+    - cron: "30 4 * * *"
+  workflow_dispatch:
+  pull_request:
+    types: [labeled, synchronize]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  live:
+    # On pull requests, run only with the label live-test.
+    if: github.event_name != 'pull_request' || contains(github.event.pull_request.labels.*.name, 'live-test')
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      MISE_DISABLE_TOOLS: node,npm:@anthropic-ai/claude-code,goreleaser,golangci-lint
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: jdx/mise-action@7e2b3c3d1450331892809a84e22e30e3f52c1e92 # v5.5.0
+      - run: mise run test:live
+
+  report:
+    # Nightly failure: open the issue "Live site check failing" or comment on it.
+    needs: live
+    if: failure() && github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+    steps:
+      - name: Open or update the issue
+        run: |
+          title="Live site check failing"
+          hint="The site may have changed. Run 'mise run fixtures' and 'mise run test:live' locally to find the broken selector."
+          gh label create site-drift --color D93F0B \
+            --description "bigbang.rs changed and the live checks fail" 2>/dev/null || true
+          number="$(gh issue list --state open --label site-drift --search "$title in:title" \
+            --json number,title --jq "[.[] | select(.title == \"$title\")][0].number // empty")"
+          if [ -n "$number" ]; then
+            gh issue comment "$number" --body "The nightly live check failed again: ${RUN_URL}"
+          else
+            gh issue create --title "$title" --label site-drift \
+              --body "The nightly live check failed: ${RUN_URL}"$'\n\n'"$hint"
+          fi

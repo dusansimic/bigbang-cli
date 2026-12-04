@@ -1,0 +1,33 @@
+name: release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  ci:
+    uses: ./.github/workflows/ci.yml
+
+  agent:
+    uses: ./.github/workflows/agent-e2e.yml
+    secrets: inherit
+
+  release:
+    needs: [ci, agent]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    env:
+      MISE_DISABLE_TOOLS: node,npm:@anthropic-ai/claude-code,golangci-lint
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - uses: jdx/mise-action@7e2b3c3d1450331892809a84e22e30e3f52c1e92 # v5.5.0
+      - run: mise exec -- goreleaser release --clean
+        env:
+          GITHUB_TOKEN: ${{ github.token }}

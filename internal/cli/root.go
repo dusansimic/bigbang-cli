@@ -72,6 +72,7 @@ func newRootCommand(opts *GlobalOptions) *cobra.Command {
 		newCompareCommand(opts),
 		newCacheCommand(opts),
 		newMCPCommand(opts),
+		newSkillCommand(opts),
 	)
 
 	return root

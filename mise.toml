@@ -2,7 +2,7 @@
 go = "1.26"
 golangci-lint = "latest"
 node = "lts"
-"npm:@anthropic-ai/claude-code" = "latest"
+"npm:@anthropic-ai/claude-code" = { version = "latest", allow_builds = ["@anthropic-ai/claude-code"] }
 goreleaser = "latest"
 
 [env]
@@ -16,9 +16,13 @@ go build -ldflags "-X github.com/dusansimic/bigbang-cli/internal/buildinfo.Versi
 '''
 
 [tasks.lint]
-description = "Lint and check module tidiness"
-# Later phases add: "go generate ./... && git diff --exit-code" and "claude plugin validate . --strict".
-run = ["golangci-lint run --build-tags integration,e2e,live", "go mod tidy -diff"]
+description = "Lint, check module tidiness, embedded skill copy and plugin files"
+depends = ["plugin:validate"]
+run = [
+  "golangci-lint run --build-tags integration,e2e,live",
+  "go mod tidy -diff",
+  "go generate ./... && git diff --exit-code -- internal/skillfiles",
+]
 
 [tasks.fmt]
 description = "Format code"
@@ -50,6 +54,7 @@ run = "bash scripts/agent-e2e.sh"
 depends = ["test:unit", "test:integration", "test:e2e"]
 
 [tasks."plugin:validate"]
+description = "Validate the Claude Code plugin and marketplace files (needs node + Claude Code)"
 run = "claude plugin validate . --strict"
 
 [tasks.fixtures]
