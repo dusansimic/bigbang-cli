@@ -1,0 +1,54 @@
+version: "2"
+
+run:
+  timeout: 5m
+  build-tags: [] # Linting with extra tags (integration, e2e, live) is done per CI job.
+
+linters:
+  default: none
+  enable:
+    - bodyclose
+    - errcheck
+    - errorlint
+    - govet
+    - gosec
+    - ineffassign
+    - misspell
+    - noctx
+    - revive
+    - staticcheck
+    - unused
+  settings:
+    misspell:
+      locale: US
+    revive:
+      rules:
+        - name: exported
+          disabled: true
+        - name: package-comments
+          disabled: true
+        - name: unused-parameter
+        - name: var-naming
+        - name: error-naming
+        - name: error-strings
+        - name: if-return
+        - name: indent-error-flow
+        - name: increment-decrement
+  exclusions:
+    presets:
+      - comments
+      - std-error-handling
+    rules:
+      - path: _test\.go
+        linters: [gosec]
+      - path: internal/tools/
+        linters: [gosec]
+
+formatters:
+  enable:
+    - gofumpt
+    - goimports
+  settings:
+    goimports:
+      local-prefixes:
+        - github.com/dusansimic/bigbang-cli

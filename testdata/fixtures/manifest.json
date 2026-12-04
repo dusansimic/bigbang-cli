@@ -1,0 +1,310 @@
+[
+  {
+    "name": "home",
+    "file": "home.html",
+    "method": "GET",
+    "path": "/",
+    "query": {},
+    "raw_query": "",
+    "content_type": "text/html; charset=UTF-8",
+    "fetched_at": "2026-12-04T15:54:43.883243923Z"
+  },
+  {
+    "name": "category-laptopovi",
+    "file": "category-laptopovi.html",
+    "method": "GET",
+    "path": "/laptopovi",
+    "query": {},
+    "raw_query": "",
+    "content_type": "text/html; charset=UTF-8",
+    "fetched_at": "2026-12-04T15:54:44.814535623Z"
+  },
+  {
+    "name": "category-monitori",
+    "file": "category-monitori.html",
+    "method": "GET",
+    "path": "/monitori",
+    "query": {},
+    "raw_query": "",
+    "content_type": "text/html; charset=UTF-8",
+    "fetched_at": "2026-12-04T15:54:45.800992676Z"
+  },
+  {
+    "name": "group-laptopovi-i-tableti",
+    "file": "group-laptopovi-i-tableti.html",
+    "method": "GET",
+    "path": "/laptopovi-i-tableti",
+    "query": {},
+    "raw_query": "",
+    "content_type": "text/html; charset=UTF-8",
+    "fetched_at": "2026-12-04T15:54:46.782130186Z"
+  },
+  {
+    "name": "search-laptop-p1",
+    "file": "search-laptop-p1.html",
+    "method": "GET",
+    "path": "/search",
+    "query": {
+      "q": [
+        "laptop"
+      ]
+    },
+    "raw_query": "q=laptop",
+    "content_type": "text/html; charset=UTF-8",
+    "fetched_at": "2026-12-04T15:54:49.976000151Z"
+  },
+  {
+    "name": "search-laptop-last",
+    "file": "search-laptop-last.html",
+    "method": "GET",
+    "path": "/search",
+    "query": {
+      "page": [
+        "48"
+      ],
+      "q": [
+        "laptop"
+      ]
+    },
+    "raw_query": "page=48\u0026q=laptop",
+    "content_type": "text/html; charset=UTF-8",
+    "fetched_at": "2026-12-04T15:54:53.324735237Z"
+  },
+  {
+    "name": "search-rtx5070",
+    "file": "search-rtx5070.html",
+    "method": "GET",
+    "path": "/search",
+    "query": {
+      "q": [
+        "rtx 5070"
+      ]
+    },
+    "raw_query": "q=rtx+5070",
+    "content_type": "text/html; charset=UTF-8",
+    "fetched_at": "2026-12-04T15:54:55.975292897Z"
+  },
+  {
+    "name": "search-zero",
+    "file": "search-zero.html",
+    "method": "GET",
+    "path": "/search",
+    "query": {
+      "q": [
+        "5070 rtx"
+      ]
+    },
+    "raw_query": "q=5070+rtx",
+    "content_type": "text/html; charset=UTF-8",
+    "fetched_at": "2026-12-04T15:54:56.983716431Z"
+  },
+  {
+    "name": "ajax-laptopovi-default",
+    "file": "ajax-laptopovi-default.json",
+    "method": "GET",
+    "path": "/ajax-filter",
+    "query": {
+      "display": [
+        "list"
+      ],
+      "filters": [
+        "cid=2\u0026ctype=c\u0026price_from=0\u0026price_to=99999999"
+      ],
+      "paged": [
+        "1"
+      ],
+      "sort_by": [
+        "default"
+      ]
+    },
+    "raw_query": "display=list\u0026filters=cid%3D2%26ctype%3Dc%26price_from%3D0%26price_to%3D99999999\u0026paged=1\u0026sort_by=default",
+    "content_type": "application/json",
+    "fetched_at": "2026-12-04T15:54:57.080454965Z"
+  },
+  {
+    "name": "product-1",
+    "file": "product-1.html",
+    "method": "GET",
+    "path": "/laptopovi/asus-vivobook-15-x1504va_bqa4105-(full-hd-ips.-core-5-120u.-16gb.-512gb-ssd)-358132",
+    "query": {},
+    "raw_query": "",
+    "content_type": "text/html; charset=UTF-8",
+    "fetched_at": "2026-12-04T15:54:58.402823457Z"
+  },
+  {
+    "name": "search-sku-1",
+    "file": "search-sku-1.html",
+    "method": "GET",
+    "path": "/search",
+    "query": {
+      "q": [
+        "358132"
+      ]
+    },
+    "raw_query": "q=358132",
+    "content_type": "text/html; charset=UTF-8",
+    "fetched_at": "2026-12-04T15:55:00.840315468Z"
+  },
+  {
+    "name": "product-2",
+    "file": "product-2.html",
+    "method": "GET",
+    "path": "/laptopovi/dell-pro-15-essential-pv15250-(carbon-black)-fhd-ips-120hz.-core-3-100u.-8gb.-512gb-ssd.-fp-333960",
+    "query": {},
+    "raw_query": "",
+    "content_type": "text/html; charset=UTF-8",
+    "fetched_at": "2026-12-04T15:55:01.420313549Z"
+  },
+  {
+    "name": "search-sku-2",
+    "file": "search-sku-2.html",
+    "method": "GET",
+    "path": "/search",
+    "query": {
+      "q": [
+        "333960"
+      ]
+    },
+    "raw_query": "q=333960",
+    "content_type": "text/html; charset=UTF-8",
+    "fetched_at": "2026-12-04T15:55:03.818314138Z"
+  },
+  {
+    "name": "ajax-laptopovi-priceasc",
+    "file": "ajax-laptopovi-priceasc.json",
+    "method": "GET",
+    "path": "/ajax-filter",
+    "query": {
+      "display": [
+        "list"
+      ],
+      "filters": [
+        "cid=2\u0026ctype=c\u0026price_from=0\u0026price_to=99999999"
+      ],
+      "paged": [
+        "1"
+      ],
+      "sort_by": [
+        "priceAsc"
+      ]
+    },
+    "raw_query": "display=list\u0026filters=cid%3D2%26ctype%3Dc%26price_from%3D0%26price_to%3D99999999\u0026paged=1\u0026sort_by=priceAsc",
+    "content_type": "application/json",
+    "fetched_at": "2026-12-04T15:55:03.920230648Z"
+  },
+  {
+    "name": "ajax-laptopovi-brand4",
+    "file": "ajax-laptopovi-brand4.json",
+    "method": "GET",
+    "path": "/ajax-filter",
+    "query": {
+      "display": [
+        "list"
+      ],
+      "filters": [
+        "cid=2\u0026ctype=c\u0026price_from=0\u0026price_to=99999999\u0026prod[]=4"
+      ],
+      "paged": [
+        "1"
+      ],
+      "sort_by": [
+        "default"
+      ]
+    },
+    "raw_query": "display=list\u0026filters=cid%3D2%26ctype%3Dc%26price_from%3D0%26price_to%3D99999999%26prod%5B%5D%3D4\u0026paged=1\u0026sort_by=default",
+    "content_type": "application/json",
+    "fetched_at": "2026-12-04T15:55:04.897054959Z"
+  },
+  {
+    "name": "ajax-laptopovi-page2",
+    "file": "ajax-laptopovi-page2.json",
+    "method": "GET",
+    "path": "/ajax-filter",
+    "query": {
+      "display": [
+        "list"
+      ],
+      "filters": [
+        "cid=2\u0026ctype=c\u0026price_from=0\u0026price_to=99999999"
+      ],
+      "paged": [
+        "2"
+      ],
+      "sort_by": [
+        "default"
+      ]
+    },
+    "raw_query": "display=list\u0026filters=cid%3D2%26ctype%3Dc%26price_from%3D0%26price_to%3D99999999\u0026paged=2\u0026sort_by=default",
+    "content_type": "application/json",
+    "fetched_at": "2026-12-04T15:55:05.935230102Z"
+  },
+  {
+    "name": "ajax-monitori-default",
+    "file": "ajax-monitori-default.json",
+    "method": "GET",
+    "path": "/ajax-filter",
+    "query": {
+      "display": [
+        "list"
+      ],
+      "filters": [
+        "cid=22\u0026ctype=c\u0026price_from=0\u0026price_to=99999999"
+      ],
+      "paged": [
+        "1"
+      ],
+      "sort_by": [
+        "default"
+      ]
+    },
+    "raw_query": "display=list\u0026filters=cid%3D22%26ctype%3Dc%26price_from%3D0%26price_to%3D99999999\u0026paged=1\u0026sort_by=default",
+    "content_type": "application/json",
+    "fetched_at": "2026-12-04T15:55:06.912865977Z"
+  },
+  {
+    "name": "ajax-zero",
+    "file": "ajax-zero.json",
+    "method": "GET",
+    "path": "/ajax-filter",
+    "query": {
+      "display": [
+        "list"
+      ],
+      "filters": [
+        "cid=2\u0026ctype=c\u0026price_from=1\u0026price_to=2"
+      ],
+      "paged": [
+        "1"
+      ],
+      "sort_by": [
+        "default"
+      ]
+    },
+    "raw_query": "display=list\u0026filters=cid%3D2%26ctype%3Dc%26price_from%3D1%26price_to%3D2\u0026paged=1\u0026sort_by=default",
+    "content_type": "application/json",
+    "fetched_at": "2026-12-04T15:55:07.88725457Z"
+  },
+  {
+    "name": "ajax-laptopovi-oldprice",
+    "file": "ajax-laptopovi-oldprice.json",
+    "method": "GET",
+    "path": "/ajax-filter",
+    "query": {
+      "display": [
+        "list"
+      ],
+      "filters": [
+        "cid=2\u0026ctype=c\u0026price_from=0\u0026price_to=99999999"
+      ],
+      "paged": [
+        "1"
+      ],
+      "sort_by": [
+        "default"
+      ]
+    },
+    "raw_query": "display=list\u0026filters=cid%3D2%26ctype%3Dc%26price_from%3D0%26price_to%3D99999999\u0026paged=1\u0026sort_by=default",
+    "content_type": "application/json",
+    "fetched_at": "2026-12-04T15:55:08.938547352Z"
+  }
+]

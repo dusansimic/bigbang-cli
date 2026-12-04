@@ -1,0 +1,47 @@
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+# CI speed: mise.toml also lists node, Claude Code and goreleaser. Those are only
+# needed for plugin validation, agent tests and releases. MISE_DISABLE_TOOLS makes
+# mise ignore them in jobs that do not need them, so they are not installed here.
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      MISE_DISABLE_TOOLS: node,npm:@anthropic-ai/claude-code,goreleaser
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: jdx/mise-action@7e2b3c3d1450331892809a84e22e30e3f52c1e92 # v5.5.0
+      # Later phases add: go generate diff check, and plugin validate
+      # (plugin validate needs node + Claude Code: remove those from MISE_DISABLE_TOOLS).
+      - run: mise run lint
+
+  unit:
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    env:
+      MISE_DISABLE_TOOLS: node,npm:@anthropic-ai/claude-code,goreleaser,golangci-lint
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: jdx/mise-action@7e2b3c3d1450331892809a84e22e30e3f52c1e92 # v5.5.0
+      - run: mise run test:unit
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: coverage-${{ matrix.os }}
+          path: coverage.out
