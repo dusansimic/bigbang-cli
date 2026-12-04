@@ -13,7 +13,9 @@ permissions:
   contents: read
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
+  # Fixed prefix: in a workflow_call, github.workflow is the caller name.
+  # Without it, ci and agent-e2e called from release share one group and cancel each other.
+  group: agent-e2e-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:

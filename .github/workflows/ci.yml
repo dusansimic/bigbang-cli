@@ -10,7 +10,9 @@ permissions:
   contents: read
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
+  # Fixed prefix: in a workflow_call, github.workflow is the caller name.
+  # Without it, ci and agent-e2e called from release share one group and cancel each other.
+  group: ci-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
 # CI speed: mise.toml also lists node, Claude Code, goreleaser and golangci-lint.
