@@ -58,7 +58,7 @@ run = "go run ./internal/tools/fixtures"
 
 [tasks.fakesite]
 description = "Run fixture replay server (prints its URL)"
-run = "go run ./internal/tools/fakesite"
+run = "go run ./internal/tools/fakesite/cmd/fakesite"
 
 [tasks."mcp:inspect"]
 run = "npx @modelcontextprotocol/inspector bin/bigbang mcp"

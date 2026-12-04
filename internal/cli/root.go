@@ -33,8 +33,11 @@ type GlobalOptions struct {
 
 // NewRootCommand builds the root command with its subcommands.
 func NewRootCommand() *cobra.Command {
-	opts := &GlobalOptions{}
+	return newRootCommand(&GlobalOptions{})
+}
 
+// newRootCommand builds the root command that fills opts from its flags.
+func newRootCommand(opts *GlobalOptions) *cobra.Command {
 	root := &cobra.Command{
 		Use:           "bigbang",
 		Short:         "Search the bigbang.rs shop for AI agents",
